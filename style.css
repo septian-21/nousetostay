@@ -1,0 +1,478 @@
+/* =========================================
+   CSS VARIABLES & RESET
+   ========================================= */
+:root {
+  --primary-orange: #ff4500; /* Orange menyala */
+  --dark-bg: #0a0a0a;
+  --text-white: #ffffff;
+  --text-gray: #cccccc;
+  --font-body: "Poppins", sans-serif;
+  --font-punk: "Permanent Marker", cursive; /* Font gaya spidol kasar */
+  --font-title: "Shrikhand", cursive; /* Font gaya retro/punk */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+
+/* =========================================
+   NAVIGATION (DESKTOP & MOBILE)
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.7); /* Semi transparan */
+  backdrop-filter: blur(5px);
+  border-bottom: 2px solid var(--primary-orange);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-icon-btn:hover {
+  color: var(--primary-orange);
+}
+
+.logo {
+  font-family: var(--font-punk);
+  font-size: 2rem;
+  color: var(--primary-orange);
+  transform: rotate(-3deg); /* Sedikit miring biar punk */
+  letter-spacing: 2px;
+  text-align: center;
+  padding-right: 6rem;
+}
+
+.nav-right {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icon {
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    color 0.3s;
+}
+
+.social-icon:hover {
+  color: var(--primary-orange);
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* =========================================
+   HERO SECTION (VIDEO BACKGROUND)
+   ========================================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Video Background Placeholder */
+.video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.6; /* Supaya teks terbaca */
+}
+
+/* Overlay Gradient Orange/Black */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.9)
+  );
+  z-index: -1;
+}
+
+.hero-content h1 {
+  font-family: var(--font-punk);
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--text-white);
+  text-shadow: 5px 5px 0px var(--primary-orange); /* Efek shadow kasar */
+  margin-bottom: 10px;
+  transform: rotate(-2deg);
+}
+
+.hero-content h2 {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: var(--primary-orange);
+  margin-bottom: 5px;
+  letter-spacing: 5px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.cta-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-punk {
+  padding: 15px 40px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1rem;
+  background: transparent;
+  color: var(--text-white);
+  border: 2px solid var(--text-white);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  /* Efek robek kertas sederhana dengan clip-path */
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+
+.btn-punk:hover {
+  background: var(--primary-orange);
+  border-color: var(--primary-orange);
+  color: black;
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   ABOUT SECTION
+   ========================================= */
+.about-section {
+  padding: 100px 50px;
+  background-color: #111;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  border-top: 5px solid var(--primary-orange);
+  border-bottom: 5px solid var(--primary-orange);
+}
+
+.about-text h2 {
+  font-family: var(--font-punk);
+  font-size: 3.5rem;
+  color: var(--primary-orange);
+  margin-bottom: 30px;
+  line-height: 1.1;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-gray);
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.about-text strong {
+  color: var(--text-white);
+}
+
+/* Image Placeholder Styling */
+.about-img-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border: 3px solid var(--text-white);
+  /* Efek polaroid/robek */
+  box-shadow: 15px 15px 0px var(--primary-orange);
+  transform: rotate(2deg);
+  overflow: hidden;
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Filter grayscale biar keren, nanti bisa dihapus kalau ada foto */
+  filter: grayscale(100%) contrast(120%);
+  transition: filter 0.5s;
+}
+
+.about-img:hover {
+  filter: grayscale(0%);
+}
+
+/* =========================================
+   TOUR SECTION (PRE-FOOTER)
+   ========================================= */
+.tour-section {
+  position: relative;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: #000;
+}
+
+/* Tour Image Background Placeholder */
+.tour-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.tour-content {
+  position: relative;
+  z-index: 1;
+  border: 4px solid var(--text-white);
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.6);
+  /* Bentuk kotak tidak rata ala punk */
+  clip-path: polygon(2% 2%, 98% 0, 100% 98%, 0% 100%);
+}
+
+.tour-content h2 {
+  font-family: var(--font-title);
+  font-size: 4rem;
+  color: var(--text-white);
+  margin-bottom: 10px;
+}
+
+.tour-content p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: var(--primary-orange);
+  font-weight: 700;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+  background-color: black;
+  padding: 40px 20px;
+  text-align: center;
+  border-top: 2px solid #333;
+}
+
+.footer-logo {
+  font-family: var(--font-punk);
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.copyright {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Floating Email Button */
+.floating-email {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-orange);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 15px rgba(255, 69, 0, 0.5);
+  transition: transform 0.3s;
+}
+
+.floating-email:hover {
+  transform: scale(1.1) rotate(-10deg);
+}
+
+/* =========================================
+   MOBILE MENU OVERLAY
+   ========================================= */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(10, 10, 10, 0.98);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-100%); /* Hidden by default */
+  transition: transform 0.4s ease-in-out;
+  backdrop-filter: blur(10px);
+}
+
+.mobile-menu-overlay.active {
+  transform: translateY(0);
+}
+
+.close-btn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  cursor: pointer;
+  color: var(--primary-orange);
+}
+
+.mobile-logo {
+  font-family: var(--font-punk);
+  font-size: 3rem;
+  color: var(--text-white);
+  margin-bottom: 40px;
+}
+
+.mobile-nav-links {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.mobile-nav-links a {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.3s;
+}
+
+.mobile-nav-links a:hover {
+  color: var(--primary-orange);
+  text-decoration: line-through; /* Efek coret */
+}
+
+.mobile-socials {
+  margin-top: 50px;
+  display: flex;
+  gap: 20px;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 6rem;
+  }
+  .about-section {
+    grid-template-columns: 1fr;
+    padding: 60px 30px;
+  }
+  .about-img-container {
+    height: 350px;
+    transform: rotate(0);
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  .nav-left .nav-icon-btn span,
+  .nav-right {
+    display: none;
+  } /* Hide text & socials on desktop nav */
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  /* Show hamburger icon only on mobile */
+  .hamburger-trigger {
+    display: block;
+    cursor: pointer;
+  }
+
+  .hero-content h1 {
+    font-size: 4rem;
+  }
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+  .btn-punk {
+    width: 100%;
+    text-align: center;
+  }
+
+  .tour-content h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .hamburger-trigger {
+    display: none;
+  }
+}
